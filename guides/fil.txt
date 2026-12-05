@@ -1,0 +1,10 @@
+Pang-scale ng Recipe ng Po Vkusu
+
+I-scale ang dami ng mga sangkap ayon sa bilang ng servings o bigat ng pagkaing naluto na. Mananatiling teksto ang mga daming gaya ng “ayon sa panlasa,” at hiwalay ang aktuwal na sinukat na bigat ng lutong pagkain sa tinatayang bigat. Kathang-isip ang halimbawang recipe. Lokal na tumatakbo ang pagproseso.
+
+Gamit ang Node.js 22 o mas bago, mula sa na-clone na repository:
+  npm ci
+  npm run build
+  npm run demo
+
+Gamitin ang `node bin/po-vkusu.mjs --help` para sa mga opsyon ng CLI. JSON ang output. Ilagay ang - sa halip na filename para ipasa ang recipe sa standard input. Tingnan ang README.txt para sa halimbawa ng input at TypeScript API.

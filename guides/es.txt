@@ -1,0 +1,10 @@
+Po Vkusu: escalador de recetas
+
+Ajusta las cantidades de los ingredientes según el número de raciones o el peso una vez cocinados. Conserva como texto cantidades como «al gusto» y distingue el peso cocinado medido de una estimación. La receta de ejemplo es ficticia. El procesamiento se ejecuta localmente.
+
+Con Node.js 22 o posterior, desde una copia clonada del repositorio:
+  npm ci
+  npm run build
+  npm run demo
+
+Usa `node bin/po-vkusu.mjs --help` para ver las opciones de la CLI. El resultado es JSON. Escribe - en lugar de un nombre de archivo para pasar una receta por la entrada estándar. Consulta README.txt para ver un ejemplo de entrada y la API de TypeScript.

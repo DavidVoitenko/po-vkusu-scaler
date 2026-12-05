@@ -1,0 +1,10 @@
+Pengatur Skala Resep Po Vkusu
+
+Sesuaikan jumlah bahan berdasarkan porsi atau berat makanan setelah dimasak. Takaran seperti “secukupnya” tetap berupa teks, dan berat matang yang diukur dibedakan dari perkiraan. Resep contoh bersifat fiktif. Pemrosesan berjalan secara lokal.
+
+Dengan Node.js 22 atau yang lebih baru, dari repositori hasil kloning:
+  npm ci
+  npm run build
+  npm run demo
+
+Gunakan `node bin/po-vkusu.mjs --help` untuk melihat opsi CLI. Keluarannya berupa JSON. Masukkan - sebagai pengganti nama file untuk mengirim resep melalui input standar. Lihat README.txt untuk contoh input dan API TypeScript.

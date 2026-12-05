@@ -1,0 +1,10 @@
+Po Vkusu : ajusteur de recettes
+
+Adaptez les quantités d’ingrédients au nombre de portions ou au poids après cuisson. Les indications telles que « selon le goût » restent du texte ; le poids cuit mesuré est distingué d’une estimation. La recette d’exemple est fictive. Le traitement s’exécute localement.
+
+Avec Node.js 22 ou une version ultérieure, depuis un dépôt cloné :
+  npm ci
+  npm run build
+  npm run demo
+
+Utilisez `node bin/po-vkusu.mjs --help` pour afficher les options de la CLI. La sortie est au format JSON. Saisissez - à la place d’un nom de fichier pour transmettre une recette via l’entrée standard. Consultez README.txt pour l’exemple d’entrée et l’API TypeScript.

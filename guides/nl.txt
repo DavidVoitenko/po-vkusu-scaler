@@ -1,0 +1,10 @@
+Po Vkusu: receptschaler
+
+Pas de hoeveelheden ingrediënten aan op basis van het aantal porties of het gekookte gewicht. Aanduidingen zoals ‘naar smaak’ blijven tekst; gemeten gekookt gewicht wordt onderscheiden van een schatting. Het voorbeeldrecept is fictief. De verwerking wordt lokaal uitgevoerd.
+
+Met Node.js 22 of hoger, vanuit een gekloonde repository:
+  npm ci
+  npm run build
+  npm run demo
+
+Gebruik `node bin/po-vkusu.mjs --help` voor de CLI-opties. De uitvoer is JSON. Voer - in plaats van een bestandsnaam in om een recept via standaardinvoer door te geven. Zie README.txt voor het invoervoorbeeld en de TypeScript-API.

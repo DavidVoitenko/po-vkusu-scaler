@@ -1,0 +1,10 @@
+Po Vkusu: receptskalare
+
+Skala ingrediensmängder efter antal portioner eller tillagad vikt. Mängder som ”efter smak” behålls som text, och uppmätt tillagad vikt skiljs från en uppskattning. Exempelreceptet är fiktivt. Bearbetningen körs lokalt.
+
+Med Node.js 22 eller senare, från en klonad kodkopia:
+  npm ci
+  npm run build
+  npm run demo
+
+Använd `node bin/po-vkusu.mjs --help` för CLI-alternativen. Utdata är JSON. Ange - i stället för ett filnamn om du vill skicka ett recept via standardindata. Se README.txt för indataexemplet och TypeScript-API:t.

@@ -1,0 +1,10 @@
+Po Vkusu: Rezeptmengen anpassen
+
+Passe die Zutatenmengen an die Anzahl der Portionen oder das gekochte Gewicht an. Angaben wie „nach Geschmack“ bleiben Text; gemessenes gekochtes Gewicht wird von einem Schätzwert unterschieden. Das Beispielrezept ist fiktiv. Die Verarbeitung läuft lokal.
+
+Mit Node.js 22 oder höher, aus einem geklonten Repository:
+  npm ci
+  npm run build
+  npm run demo
+
+Mit `node bin/po-vkusu.mjs --help` findest du die CLI-Optionen. Die Ausgabe ist JSON. Gib statt eines Dateinamens - ein, um ein Rezept über die Standardeingabe zu übergeben. Das Eingabebeispiel und die TypeScript-API findest du in README.txt.

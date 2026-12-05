@@ -1,0 +1,10 @@
+Skalowanie przepisu Po Vkusu
+
+Przeskaluj ilości składników według liczby porcji lub masy gotowej potrawy. Wartości takie jak „do smaku” pozostają tekstem, a zmierzona masa po ugotowaniu jest odróżniana od szacunkowej. Przykładowy przepis jest fikcyjny. Przetwarzanie odbywa się lokalnie.
+
+Wymagany Node.js 22 lub nowszy; uruchom z poziomu sklonowanego repozytorium:
+  npm ci
+  npm run build
+  npm run demo
+
+Użyj `node bin/po-vkusu.mjs --help`, aby wyświetlić opcje CLI. Wynikiem jest JSON. Zamiast nazwy pliku podaj -, aby przekazać przepis przez standardowe wejście. Przykład danych wejściowych i API TypeScript znajdziesz w README.txt.

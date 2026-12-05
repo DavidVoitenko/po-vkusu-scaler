@@ -1,0 +1,45 @@
+{
+  "name": "po-vkusu-scaler",
+  "version": "0.1.0",
+  "description": "Scale recipe quantities by servings or cooked weight.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/domain.d.ts",
+      "import": "./dist/domain.js"
+    }
+  },
+  "bin": {
+    "po-vkusu": "./bin/po-vkusu.mjs"
+  },
+  "files": [
+    "bin/po-vkusu.mjs",
+    "dist",
+    "examples/demo-recipe.json",
+    "guides/*.txt",
+    "README.txt",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "node bin/po-vkusu.mjs demo",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "author": "Davyd Voitenko",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DavidVoitenko/po-vkusu-scaler.git"
+  }
+}

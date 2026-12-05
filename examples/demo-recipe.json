@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "title": "Лимонный напиток",
+  "description": "Вымышленный пример для демонстрации расчётов.",
+  "category": "напитки",
+  "tags": [],
+  "status": "ready",
+  "baseServings": 2,
+  "cookedYield": { "grams": 500, "kind": "measured", "accepted": true },
+  "ingredients": [
+    { "id": "11111111-1111-4111-8111-111111111111", "name": "Вода", "amount": 300, "unit": "ml", "text": null, "group": null, "note": null },
+    { "id": "22222222-2222-4222-8222-222222222222", "name": "Лимон", "amount": 1, "unit": "piece", "text": null, "group": null, "note": null },
+    { "id": "33333333-3333-4333-8333-333333333333", "name": "Сироп", "amount": null, "unit": null, "text": "по вкусу", "group": null, "note": null }
+  ],
+  "steps": [],
+  "source": { "kind": "manual", "text": null, "photoPaths": [] },
+  "photoPath": null,
+  "note": null
+}

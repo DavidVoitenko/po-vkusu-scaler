@@ -1,0 +1,10 @@
+Po Vkusu Tarif Ölçekleyici
+
+Malzeme miktarlarını porsiyon sayısına veya pişmiş yemeğin ağırlığına göre ölçeklendirin. “Damak tadına göre” gibi miktarlar metin olarak kalır; ölçülmüş pişmiş ağırlık ile tahmini ağırlık birbirinden ayrılır. Örnek tarif kurgusaldır. İşleme yerel olarak yapılır.
+
+Node.js 22 veya üzeriyle, klonlanmış depoda:
+  npm ci
+  npm run build
+  npm run demo
+
+CLI seçenekleri için `node bin/po-vkusu.mjs --help` komutunu kullanın. Çıktı JSON biçimindedir. Bir tarifi standart girdiden aktarmak için dosya adı yerine - girin. Girdi örneği ve TypeScript API için README.txt dosyasına bakın.
