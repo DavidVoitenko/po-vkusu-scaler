@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { normalizeMeasuredYield, recipeSchema, scaleRecipe } from 'po-vkusu-scaler';
+import { normalizeMeasuredYield, parseQuantity, recipeSchema, scaleRecipe } from 'po-vkusu-scaler';
 
 const fixture = new URL('../examples/demo-recipe.json', import.meta.url);
 const cli = fileURLToPath(new URL('../bin/po-vkusu.mjs', import.meta.url));
@@ -34,6 +34,67 @@ test('scales by accepted cooked weight and normalizes a measured yield', () => {
   assert.equal(scaleRecipe(base, { mode: 'servings', value: 2 }).approximate, true);
   base.cookedYield.accepted = false;
   assert.throws(() => scaleRecipe(base, { mode: 'weight', value: 250 }), { code: 'missing_yield' });
+});
+
+test('returned servings and weight match the requested value, including at the limits', () => {
+  const portions = { ...recipe(), baseServings: 19 };
+  assert.equal(scaleRecipe(portions, { mode: 'servings', value: 100000 }).servings, 100000);
+
+  const byWeight = recipe();
+  byWeight.baseServings = null;
+  byWeight.ingredients = byWeight.ingredients.slice(1);
+  byWeight.cookedYield.grams = 11;
+  assert.equal(scaleRecipe(byWeight, { mode: 'weight', value: 100000000 }).cookedGrams, 100000000);
+
+  const fractional = { ...recipe(), baseServings: 0.1 };
+  assert.equal(scaleRecipe(fractional, { mode: 'servings', value: 1.7 }).servings, 1.7);
+});
+
+test('scaling preserves exact whole pieces and genuine fractions close to a whole', () => {
+  const base = recipe();
+  base.ingredients[1].amount = 0.58;
+  for (const request of [{ mode: 'servings', value: 100 }, { mode: 'weight', value: 25000 }]) {
+    const piece = scaleRecipe(base, request).ingredients[1];
+    assert.equal(piece.scaledAmount, 29);
+    assert.equal(piece.formatted, '29 шт');
+  }
+
+  base.ingredients[1].amount = 0.9999999999999999;
+  const piece = scaleRecipe(base, { mode: 'servings', value: 2 }).ingredients[1];
+  assert.equal(piece.scaledAmount, 0.9999999999999999);
+  assert.equal(piece.formatted, '0,9999999999999999 шт');
+
+  base.baseServings = 0.7;
+  base.ingredients[1].amount = 0.1;
+  const scaledPiece = scaleRecipe(base, { mode: 'servings', value: 6.999999999999999 }).ingredients[1];
+  assert.equal(scaledPiece.scaledAmount, 0.9999999999999999);
+  assert.equal(scaledPiece.formatted, '0,9999999999999999 шт');
+});
+
+test('calculated amounts may reach the supported limit and cannot exceed it', () => {
+  const base = recipe();
+  base.baseServings = null;
+  base.cookedYield.grams = 17;
+  base.ingredients[0].amount = 170;
+  const request = { mode: 'weight', value: 10000000 };
+  assert.equal(scaleRecipe(base, request).ingredients[0].scaledAmount, 100000000);
+  base.ingredients[0].amount = 170.0000001;
+  assert.throws(() => scaleRecipe(base, request), { code: 'invalid_quantity' });
+});
+
+test('validates runtime requests and parses positive decimal quantities only', () => {
+  const base = recipe();
+  for (const request of [null, {}, { mode: 'volume', value: 2 }, { mode: 'weight', value: '2' }]) {
+    assert.throws(() => scaleRecipe(base, request), { code: 'invalid_request' });
+  }
+  for (const value of [-1, 0, NaN, Infinity, 100001]) {
+    assert.throws(() => scaleRecipe(base, { mode: 'servings', value }), { code: 'invalid_quantity' });
+  }
+  for (const text of ['', '0', '-0.5', 'Infinity', '1.2.3', '1e3', '100000001']) {
+    assert.equal(parseQuantity(text), null, text);
+  }
+  assert.equal(parseQuantity(' 2,5 '), 2.5);
+  assert.equal(parseQuantity('.5'), 0.5);
 });
 
 test('rejects duplicate ingredient IDs and invalid step references', () => {

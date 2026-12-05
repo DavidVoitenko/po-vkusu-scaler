@@ -91,6 +91,23 @@ function bounded(value: number, max: number): number {
   return value;
 }
 
+function decimalParts(value: number) {
+  const [mantissa, power] = value.toExponential().split('e');
+  const digits = mantissa.replace('.', '');
+  return { coefficient: BigInt(digits), exponent: Number(power) - digits.length + 1 };
+}
+
+function scaleDecimal(original: number, target: number, base: number): number {
+  const amount = decimalParts(original);
+  const requested = decimalParts(target);
+  const reference = decimalParts(base);
+  // Keep extra decimal digits for conversion back to a number after integer division.
+  const places = 40;
+  const coefficient = amount.coefficient * requested.coefficient * 10n ** BigInt(places) / reference.coefficient;
+  const exponent = amount.exponent + requested.exponent - reference.exponent - places;
+  return Number(`${coefficient}e${exponent}`);
+}
+
 export function scaleRecipe(content: RecipeContent, request: ScaleRequest) {
   // Stored content and requests can originate outside TypeScript.
   content = recipeSchema.parse(content);
@@ -98,28 +115,41 @@ export function scaleRecipe(content: RecipeContent, request: ScaleRequest) {
       Object.keys(request).some(key => key !== 'mode' && key !== 'value') || typeof request.value !== 'number') {
     throw new DomainError('invalid_request', 'Invalid scale request');
   }
-  checked(request.value);
-  bounded(request.value, request.mode === 'servings' ? 100000 : 100000000);
-  let factor: number;
+  const target = bounded(request.value, request.mode === 'servings' ? 100000 : 100000000);
+  let base: number;
   if (request.mode === 'servings') {
     if (content.baseServings === null) throw new DomainError('missing_servings', 'Base servings are required');
-    factor = checked(request.value / content.baseServings);
+    base = content.baseServings;
   } else {
     if (!content.cookedYield?.accepted) throw new DomainError('missing_yield', 'An accepted cooked yield is required');
-    factor = checked(request.value / content.cookedYield.grams);
+    base = content.cookedYield.grams;
   }
+  const factor = checked(target / base);
+
+  const scaleAmount = (original: number, max: number): number => {
+    if (original === base) return bounded(target, max);
+
+    const scaled = original * factor;
+    const whole = Math.round(scaled);
+    // Recalculate near a whole amount, where binary arithmetic can create or hide a fraction.
+    if (whole > 0 && Number.isFinite(whole) && Math.abs(scaled - whole) <= 2 * Number.EPSILON * whole) {
+      return bounded(scaleDecimal(original, target, base), max);
+    }
+    return bounded(scaled, max);
+  };
+
   const warnings: string[] = [];
   const ingredients = content.ingredients.map(ingredient => {
     if (ingredient.amount === null) {
       warnings.push(`Неизвестное количество: ${ingredient.name}`);
       return { ...ingredient, scaledAmount: null, formatted: ingredient.text ?? '' };
     }
-    const scaledAmount = bounded(ingredient.amount * factor, 100000000);
+    const scaledAmount = scaleAmount(ingredient.amount, 100000000);
     return { ...ingredient, scaledAmount, formatted: formatAmount(scaledAmount, ingredient.unit!) };
   });
-  const servings = content.baseServings === null ? null : bounded(content.baseServings * factor, 100000);
+  const servings = content.baseServings === null ? null : scaleAmount(content.baseServings, 100000);
   if (content.cookedYield && !content.cookedYield.accepted) warnings.push('Выход блюда не подтверждён');
-  const cookedGrams = content.cookedYield?.accepted ? bounded(content.cookedYield.grams * factor, 100000000) : null;
-  const approximate = cookedGrams !== null && (content.cookedYield?.kind === 'estimated' || factor !== 1);
+  const cookedGrams = content.cookedYield?.accepted ? scaleAmount(content.cookedYield.grams, 100000000) : null;
+  const approximate = cookedGrams !== null && (content.cookedYield?.kind === 'estimated' || target !== base);
   return { factor, servings, cookedGrams, approximate, ingredients, warnings };
 }
