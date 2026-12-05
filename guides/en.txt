@@ -1,10 +1,29 @@
 Po Vkusu Recipe Scaler
+======================
 
-Scale ingredient quantities by servings or cooked weight. It keeps quantities such as “to taste” as text and distinguishes measured cooked weight from an estimate. The example recipe is fictional. Processing runs locally.
+Scale ingredient quantities by servings or cooked weight. It keeps amounts such as “to taste” as text and distinguishes measured cooked weight from an estimate. The included recipe is fictional. Processing is local.
 
-With Node.js 22 or later, from a clone:
+Install and try
+---------------
+Requires Node.js 22 or later. From a clone, run:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Use `node bin/po-vkusu.mjs --help` for the CLI options. Output is JSON. Enter - instead of a filename to pass a recipe on standard input. See README.txt for the input example and TypeScript API.
+Or install the downloaded .tgz in a temporary project directory and run the installed command:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Use your recipe
+---------------
+If the CLI was installed into the current npm project, prefix the following
+commands with `npm exec --`.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Weight is in grams. Use `-` instead of a filename to pass JSON on standard input. See `examples/demo-recipe.json` in the archive or repository for the input shape. The output is JSON and can include the recipe title and ingredient notes. Review it before sharing.
+
+The TypeScript API exports `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity`, and `recipeSchema`. Run `po-vkusu --help` for command options. Use the same original recipe on each calculation.

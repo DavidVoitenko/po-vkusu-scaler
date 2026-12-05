@@ -1,10 +1,28 @@
-Po Vkusu: receptschaler
+Po Vkusu-receptenschaler
+========================
 
-Pas de hoeveelheden ingrediënten aan op basis van het aantal porties of het gekookte gewicht. Aanduidingen zoals ‘naar smaak’ blijven tekst; gemeten gekookt gewicht wordt onderscheiden van een schatting. Het voorbeeldrecept is fictief. De verwerking wordt lokaal uitgevoerd.
+Schaal de hoeveelheden ingrediënten op basis van porties of bereid gewicht. Hoeveelheden zoals “naar smaak” blijven tekst; gemeten bereid gewicht wordt onderscheiden van een schatting. Het meegeleverde recept is fictief. De verwerking gebeurt lokaal.
 
-Met Node.js 22 of hoger, vanuit een gekloonde repository:
+Installeren en proberen
+-----------------------
+Vereist Node.js 22 of hoger. Voer vanuit een kloon uit:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Gebruik `node bin/po-vkusu.mjs --help` voor de CLI-opties. De uitvoer is JSON. Voer - in plaats van een bestandsnaam in om een recept via standaardinvoer door te geven. Zie README.txt voor het invoervoorbeeld en de TypeScript-API.
+Je kunt ook de gedownloade .tgz in een tijdelijke projectmap installeren en het geïnstalleerde commando uitvoeren:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Je recept gebruiken
+-------------------
+Als de CLI in het huidige npm-project is geïnstalleerd, zet je `npm exec --` vóór de volgende commando's.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Het gewicht is in gram. Gebruik `-` in plaats van een bestandsnaam om JSON via standaardinvoer door te geven. Bekijk `examples/demo-recipe.json` in het archief of de repository voor de invoerstructuur. De uitvoer is JSON en kan de recepttitel en opmerkingen bij ingrediënten bevatten. Controleer de uitvoer voordat je die deelt.
+
+De TypeScript-API exporteert `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity` en `recipeSchema`. Voer `po-vkusu --help` uit voor de commando-opties. Gebruik voor elke berekening hetzelfde oorspronkelijke recept.

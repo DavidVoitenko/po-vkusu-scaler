@@ -1,10 +1,28 @@
-Po Vkusu: receptskalare
+Po Vkusu Recipe Scaler
+======================
 
-Skala ingrediensmängder efter antal portioner eller tillagad vikt. Mängder som ”efter smak” behålls som text, och uppmätt tillagad vikt skiljs från en uppskattning. Exempelreceptet är fiktivt. Bearbetningen körs lokalt.
+Skala ingrediensmängder efter antal portioner eller tillagad vikt. Mängder som ”efter smak” förblir text, och uppmätt tillagad vikt skiljs från en uppskattning. Det medföljande receptet är fiktivt. Bearbetningen sker lokalt.
 
-Med Node.js 22 eller senare, från en klonad kodkopia:
+Installera och prova
+--------------------
+Kräver Node.js 22 eller senare. Kör följande från en klon:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Använd `node bin/po-vkusu.mjs --help` för CLI-alternativen. Utdata är JSON. Ange - i stället för ett filnamn om du vill skicka ett recept via standardindata. Se README.txt för indataexemplet och TypeScript-API:t.
+Eller installera det hämtade .tgz-arkivet i en tillfällig projektkatalog och kör det installerade kommandot:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Använd ditt recept
+------------------
+Om CLI installerades i det aktuella npm-projektet lägger du till `npm exec --` före följande kommandon.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Vikten anges i gram. Använd `-` i stället för ett filnamn för att skicka JSON via standardindata. Se `examples/demo-recipe.json` i arkivet eller repot för indatastrukturen. Utdata är JSON och kan innehålla receptets titel och ingrediensanteckningar. Granska den innan du delar den.
+
+TypeScript-API:t exporterar `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity` och `recipeSchema`. Kör `po-vkusu --help` för kommandoalternativ. Använd samma ursprungsrecept vid varje beräkning.

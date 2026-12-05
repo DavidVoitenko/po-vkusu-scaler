@@ -1,10 +1,28 @@
-Pengatur Skala Resep Po Vkusu
+Po Vkusu Recipe Scaler
+======================
 
-Sesuaikan jumlah bahan berdasarkan porsi atau berat makanan setelah dimasak. Takaran seperti “secukupnya” tetap berupa teks, dan berat matang yang diukur dibedakan dari perkiraan. Resep contoh bersifat fiktif. Pemrosesan berjalan secara lokal.
+Skalakan takaran bahan berdasarkan jumlah porsi atau berat setelah dimasak. Takaran seperti “secukupnya” tetap disimpan sebagai teks, dan berat masak yang diukur dibedakan dari perkiraan. Resep yang disertakan bersifat fiktif. Pemrosesan dilakukan secara lokal.
 
-Dengan Node.js 22 atau yang lebih baru, dari repositori hasil kloning:
+Instal dan coba
+---------------
+Memerlukan Node.js 22 atau yang lebih baru. Dari hasil clone, jalankan:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Gunakan `node bin/po-vkusu.mjs --help` untuk melihat opsi CLI. Keluarannya berupa JSON. Masukkan - sebagai pengganti nama file untuk mengirim resep melalui input standar. Lihat README.txt untuk contoh input dan API TypeScript.
+Atau instal .tgz yang diunduh di direktori proyek sementara, lalu jalankan perintah yang terpasang:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Gunakan resep Anda
+------------------
+Jika CLI dipasang ke proyek npm saat ini, awali perintah berikut dengan `npm exec --`.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Berat menggunakan satuan gram. Gunakan `-` sebagai pengganti nama file untuk memasukkan JSON melalui standard input. Lihat `examples/demo-recipe.json` di arsip atau repositori untuk mengetahui bentuk input. Output berupa JSON dan dapat mencakup judul resep serta catatan bahan. Tinjau sebelum membagikannya.
+
+TypeScript API mengekspor `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity`, dan `recipeSchema`. Jalankan `po-vkusu --help` untuk opsi perintah. Gunakan resep asli yang sama pada setiap perhitungan.

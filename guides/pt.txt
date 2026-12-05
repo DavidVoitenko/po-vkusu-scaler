@@ -1,10 +1,25 @@
-Po Vkusu: escalonador de receitas
+Po Vkusu Recipe Scaler
 
-Ajuste as quantidades dos ingredientes pelo número de porções ou pelo peso depois de pronto. O programa mantém como texto quantidades como “a gosto” e diferencia o peso cozido medido de uma estimativa. A receita de exemplo é fictícia. O processamento é executado localmente.
+Ajuste as quantidades dos ingredientes pelo número de porções ou pelo peso depois de pronto. O programa mantém como texto quantidades como “a gosto” e diferencia o peso cozido medido de uma estimativa. A receita incluída é fictícia. O processamento é local.
 
-Com Node.js 22 ou posterior, a partir de um clone:
+Instalação e teste
+Requer Node.js 22 ou posterior. A partir de um clone, execute:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Use `node bin/po-vkusu.mjs --help` para ver as opções da CLI. A saída é JSON. Digite - no lugar de um nome de arquivo para passar uma receita pela entrada padrão. Consulte README.txt para ver o exemplo de entrada e a API de TypeScript.
+Ou instale o arquivo .tgz baixado em um diretório temporário de projeto e execute o comando instalado:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Use sua receita
+Se a CLI foi instalada no projeto npm atual, prefixe os comandos a seguir com `npm exec --`.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+O peso é informado em gramas. Digite `-` no lugar de um nome de arquivo para passar JSON pela entrada padrão. Consulte `examples/demo-recipe.json` no arquivo de código-fonte ou no repositório para ver o formato de entrada. A saída é JSON e pode incluir o título da receita e observações sobre os ingredientes. Revise antes de compartilhar.
+
+A API TypeScript exporta `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity` e `recipeSchema`. Execute `po-vkusu --help` para ver as opções do comando. Use a mesma receita original em cada cálculo.

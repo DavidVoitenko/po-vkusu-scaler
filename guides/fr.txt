@@ -1,10 +1,28 @@
-Po Vkusu : ajusteur de recettes
+Ajuster les quantités d’une recette Po Vkusu
+=============================================
 
-Adaptez les quantités d’ingrédients au nombre de portions ou au poids après cuisson. Les indications telles que « selon le goût » restent du texte ; le poids cuit mesuré est distingué d’une estimation. La recette d’exemple est fictive. Le traitement s’exécute localement.
+Ajustez les quantités d’ingrédients selon le nombre de portions ou le poids après cuisson. Les indications telles que « à votre goût » restent du texte ; le poids cuit mesuré est distingué d’une estimation. La recette fournie est fictive. Le traitement est local.
 
-Avec Node.js 22 ou une version ultérieure, depuis un dépôt cloné :
+Installer et essayer
+--------------------
+Node.js 22 ou ultérieur est requis. Depuis un clone, exécutez :
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Utilisez `node bin/po-vkusu.mjs --help` pour afficher les options de la CLI. La sortie est au format JSON. Saisissez - à la place d’un nom de fichier pour transmettre une recette via l’entrée standard. Consultez README.txt pour l’exemple d’entrée et l’API TypeScript.
+Vous pouvez aussi installer le fichier .tgz téléchargé dans un répertoire temporaire, puis lancer la commande :
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Utiliser votre recette
+----------------------
+Si la CLI est installée dans le projet npm courant, ajoutez `npm exec --` devant les commandes suivantes.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Le poids est en grammes. Utilisez `-` au lieu d’un nom de fichier pour transmettre le JSON sur l’entrée standard. `examples/demo-recipe.json` dans l’archive ou le dépôt montre la structure d’entrée. La sortie JSON peut inclure le titre de la recette et les notes sur les ingrédients. Vérifiez-la avant de la partager.
+
+L’API TypeScript exporte `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity` et `recipeSchema`. `po-vkusu --help` affiche les options. Utilisez la même recette originale pour chaque calcul.

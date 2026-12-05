@@ -1,10 +1,25 @@
-Po Vkusu: escalador de recetas
+Po Vkusu Recipe Scaler
 
-Ajusta las cantidades de los ingredientes según el número de raciones o el peso una vez cocinados. Conserva como texto cantidades como «al gusto» y distingue el peso cocinado medido de una estimación. La receta de ejemplo es ficticia. El procesamiento se ejecuta localmente.
+Ajusta las cantidades de los ingredientes según el número de raciones o el peso cocinado. Conserva como texto cantidades como “al gusto” y distingue el peso cocinado medido de una estimación. La receta incluida es ficticia. El procesamiento se realiza localmente.
 
-Con Node.js 22 o posterior, desde una copia clonada del repositorio:
+Instalación y prueba
+Requiere Node.js 22 o posterior. Desde un clon, ejecuta:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Usa `node bin/po-vkusu.mjs --help` para ver las opciones de la CLI. El resultado es JSON. Escribe - en lugar de un nombre de archivo para pasar una receta por la entrada estándar. Consulta README.txt para ver un ejemplo de entrada y la API de TypeScript.
+También puedes instalar el archivo .tgz descargado en un directorio de proyecto temporal y ejecutar el comando instalado:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Usa tu receta
+Si instalaste la CLI en el proyecto npm actual, antepón `npm exec --` a los siguientes comandos.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+El peso se expresa en gramos. Escribe `-` en lugar de un nombre de archivo para pasar JSON por la entrada estándar. Consulta `examples/demo-recipe.json` en el archivo de código fuente o en el repositorio para ver la estructura de entrada. El resultado es JSON y puede incluir el título de la receta y notas sobre los ingredientes. Revísalo antes de compartirlo.
+
+La API de TypeScript exporta `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity` y `recipeSchema`. Ejecuta `po-vkusu --help` para ver las opciones del comando. Usa la misma receta original en cada cálculo.

@@ -1,10 +1,28 @@
-Pang-scale ng Recipe ng Po Vkusu
+Po Vkusu Recipe Scaler
+======================
 
-I-scale ang dami ng mga sangkap ayon sa bilang ng servings o bigat ng pagkaing naluto na. Mananatiling teksto ang mga daming gaya ng “ayon sa panlasa,” at hiwalay ang aktuwal na sinukat na bigat ng lutong pagkain sa tinatayang bigat. Kathang-isip ang halimbawang recipe. Lokal na tumatakbo ang pagproseso.
+I-scale ang dami ng sangkap batay sa bilang ng servings o bigat kapag luto na. Pinananatili nitong teksto ang mga daming gaya ng “tikman ayon sa panlasa” at pinag-iiba ang sinukat na bigat kapag luto na sa tantiya. Kathang-isip ang kasamang recipe. Lokal ang pagproseso.
 
-Gamit ang Node.js 22 o mas bago, mula sa na-clone na repository:
+Mag-install at sumubok
+----------------------
+Kailangan ang Node.js 22 o mas bago. Mula sa clone, patakbuhin:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Gamitin ang `node bin/po-vkusu.mjs --help` para sa mga opsyon ng CLI. JSON ang output. Ilagay ang - sa halip na filename para ipasa ang recipe sa standard input. Tingnan ang README.txt para sa halimbawa ng input at TypeScript API.
+O i-install ang na-download na .tgz sa pansamantalang project directory at patakbuhin ang naka-install na command:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Gamitin ang recipe mo
+---------------------
+Kung na-install ang CLI sa kasalukuyang npm project, unahan ng `npm exec --` ang mga sumusunod na command.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Nasa gramo ang bigat. Gamitin ang `-` sa halip na filename para ipasa ang JSON sa standard input. Tingnan ang `examples/demo-recipe.json` sa archive o repository para sa hugis ng input. JSON ang output at maaari nitong isama ang pamagat ng recipe at mga tala tungkol sa sangkap. Suriin ito bago magbahagi.
+
+Ini-export ng TypeScript API ang `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity`, at `recipeSchema`. Patakbuhin ang `po-vkusu --help` para sa mga opsyon ng command. Gamitin ang parehong orihinal na recipe sa bawat kalkulasyon.

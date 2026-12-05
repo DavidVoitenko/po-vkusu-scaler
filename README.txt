@@ -1,8 +1,26 @@
 PO VKUSU RECIPE SCALER
 ======================
 
+Download the npm tarball from the latest release.
+  https://github.com/DavidVoitenko/po-vkusu-scaler/releases/latest
+
+Read the full guides in 15 languages.
+  https://github.com/DavidVoitenko/po-vkusu-scaler/tree/main/guides
+
 A local recipe calculator for scaling ingredient amounts by servings or cooked
 weight. This release contains the CLI and the TypeScript domain API.
+
+Install a downloaded package
+-----------------------------
+Use a separate npm project directory for the release tarball.
+Replace FILE.tgz with the downloaded filename.
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+The tarball includes the executable, the TypeScript API, and a fictional
+example. Result JSON can contain recipe titles and ingredient notes. Review
+it before sharing.
 
 Try it from a clone
 -------------------

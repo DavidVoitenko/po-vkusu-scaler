@@ -1,10 +1,28 @@
-Po Vkusu Tarif Ölçekleyici
+Po Vkusu Recipe Scaler
+======================
 
-Malzeme miktarlarını porsiyon sayısına veya pişmiş yemeğin ağırlığına göre ölçeklendirin. “Damak tadına göre” gibi miktarlar metin olarak kalır; ölçülmüş pişmiş ağırlık ile tahmini ağırlık birbirinden ayrılır. Örnek tarif kurgusaldır. İşleme yerel olarak yapılır.
+Malzeme miktarlarını porsiyon sayısına veya pişmiş ağırlığa göre ölçeklendirin. “Damak tadına göre” gibi miktarları metin olarak korur ve ölçülmüş pişmiş ağırlığı tahminden ayırır. Dahil edilen tarif kurgusaldır. İşlem yerel olarak yapılır.
 
-Node.js 22 veya üzeriyle, klonlanmış depoda:
+Kurulum ve deneme
+-----------------
+Node.js 22 veya üzeri gerekir. Bir klondan şu komutları çalıştırın:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-CLI seçenekleri için `node bin/po-vkusu.mjs --help` komutunu kullanın. Çıktı JSON biçimindedir. Bir tarifi standart girdiden aktarmak için dosya adı yerine - girin. Girdi örneği ve TypeScript API için README.txt dosyasına bakın.
+Ya da indirdiğiniz .tgz arşivini geçici bir proje dizinine kurup yüklenen komutu çalıştırın:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Tarifinizi kullanın
+-------------------
+CLI geçerli npm projesine kurulduysa aşağıdaki komutların başına `npm exec --` ekleyin.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Ağırlık gram cinsindendir. JSON verisini standart girdiden geçirmek için dosya adı yerine `-` kullanın. Girdi yapısı için arşivdeki veya depodaki `examples/demo-recipe.json` dosyasına bakın. Çıktı JSON biçimindedir ve tarif başlığıyla malzeme notlarını içerebilir. Paylaşmadan önce gözden geçirin.
+
+TypeScript API'si `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity` ve `recipeSchema` dışa aktarır. Komut seçenekleri için `po-vkusu --help` komutunu çalıştırın. Her hesaplamada aynı özgün tarifi kullanın.

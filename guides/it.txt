@@ -1,10 +1,28 @@
-Po Vkusu: ridimensionatore di ricette
+Ridimensionatore di ricette Po Vkusu
+====================================
 
-Ridimensiona le quantità degli ingredienti in base al numero di porzioni o al peso da cotto. Mantiene come testo quantità come “quanto basta” e distingue il peso da cotto misurato da una stima. La ricetta di esempio è fittizia. L’elaborazione viene eseguita localmente.
+Ridimensiona le quantità degli ingredienti in base alle porzioni o al peso cotto. Mantiene come testo quantità come “quanto basta” e distingue il peso cotto misurato da una stima. La ricetta inclusa è fittizia. L'elaborazione è locale.
 
-Con Node.js 22 o versioni successive, da un repository clonato:
+Installazione e prova
+---------------------
+Richiede Node.js 22 o versioni successive. Da una copia clonata, esegui:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Usa `node bin/po-vkusu.mjs --help` per le opzioni della CLI. L’output è JSON. Inserisci - al posto del nome di un file per passare una ricetta tramite l’input standard. Consulta README.txt per l’esempio di input e l’API TypeScript.
+In alternativa, installa il file .tgz scaricato in una directory temporanea di progetto ed esegui il comando installato:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Usa la tua ricetta
+------------------
+Se la CLI è stata installata nel progetto npm corrente, anteponi `npm exec --` ai seguenti comandi.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Il peso è espresso in grammi. Usa `-` invece di un nome file per passare JSON tramite standard input. Consulta `examples/demo-recipe.json` nell'archivio o nel repository per conoscere la struttura di input. L'output è JSON e può includere il titolo della ricetta e le note sugli ingredienti. Controllalo prima di condividerlo.
+
+L'API TypeScript esporta `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity` e `recipeSchema`. Esegui `po-vkusu --help` per le opzioni del comando. Usa la stessa ricetta originale per ogni calcolo.

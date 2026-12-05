@@ -1,10 +1,28 @@
-Po Vkusu: Rezeptmengen anpassen
+Po Vkusu Rezeptmengen anpassen
+==============================
 
-Passe die Zutatenmengen an die Anzahl der Portionen oder das gekochte Gewicht an. Angaben wie „nach Geschmack“ bleiben Text; gemessenes gekochtes Gewicht wird von einem Schätzwert unterschieden. Das Beispielrezept ist fiktiv. Die Verarbeitung läuft lokal.
+Passen Sie Zutatenmengen anhand der Portionen oder des gegarten Gewichts an. Angaben wie „nach Geschmack“ bleiben Text; gemessenes gegartes Gewicht wird von einer Schätzung unterschieden. Das Rezept ist fiktiv. Die Verarbeitung erfolgt lokal.
 
-Mit Node.js 22 oder höher, aus einem geklonten Repository:
+Installieren und ausprobieren
+-----------------------------
+Erfordert Node.js 22 oder neuer. Führen Sie in einem Klon aus:
+
   npm ci
   npm run build
-  npm run demo
+  npm run --silent demo
 
-Mit `node bin/po-vkusu.mjs --help` findest du die CLI-Optionen. Die Ausgabe ist JSON. Gib statt eines Dateinamens - ein, um ein Rezept über die Standardeingabe zu übergeben. Das Eingabebeispiel und die TypeScript-API findest du in README.txt.
+Oder installieren Sie die heruntergeladene .tgz-Datei in einem temporären Projektverzeichnis und führen Sie den Befehl aus:
+
+  npm install ./FILE.tgz
+  npm exec -- po-vkusu demo servings 3
+
+Eigenes Rezept verwenden
+------------------------
+Wenn die CLI im aktuellen npm-Projekt installiert ist, stellen Sie den folgenden Befehlen `npm exec --` voran.
+
+  po-vkusu scale servings 4 recipe.json
+  po-vkusu scale weight 250 recipe.json
+
+Das Gewicht ist in Gramm. Verwenden Sie `-` statt eines Dateinamens, um JSON über die Standardeingabe zu übergeben. `examples/demo-recipe.json` im Archiv oder Repository zeigt die Eingabestruktur. Die JSON-Ausgabe kann Rezepttitel und Zutatenhinweise enthalten. Prüfen Sie sie vor dem Teilen.
+
+Die TypeScript-API exportiert `scaleRecipe`, `normalizeMeasuredYield`, `parseQuantity` und `recipeSchema`. `po-vkusu --help` zeigt die Optionen. Verwenden Sie bei jeder Berechnung dasselbe Originalrezept.
