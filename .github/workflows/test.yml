@@ -1,6 +1,6 @@
 name: Test
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -17,9 +17,21 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm test
       - run: npm run --silent demo
+      - name: Smoke test the npm tarball
+        shell: bash
+        run: |
+          mkdir -p .ci-consumer
+          npm pack --pack-destination .ci-consumer
+          cd .ci-consumer
+          npm install --ignore-scripts --no-audit --no-fund ./*.tgz
+          npm exec --offline -- po-vkusu demo
+          npm exec --offline -- po-vkusu guide en > guide.txt
+          test -s guide.txt
